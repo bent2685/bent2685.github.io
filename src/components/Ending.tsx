@@ -3,7 +3,7 @@
    idle — breathing, while the bug wanders the floor and I stamp at it in
    vain every few seconds. One clock, started when the ending scrolls in. */
 import { useEffect, useRef } from "react";
-import avatarCut from "../assets/avatar-cut.png";
+import { MeSprite, faceMe } from "./MeSprite";
 import { GoldButton, TextLink, inkText, useCompact } from "./Pixel";
 import { GoldFloor, SkyStar, StarSprite } from "./PixelSprites";
 import { pick as pickLang, useT } from "./i18n";
@@ -108,14 +108,10 @@ function CompactStage() {
 			<div className="absolute bottom-0 right-[118px] h-[14px] w-[36px] bg-wall" style={{ boxShadow: "0 0 0 3px var(--color-ink)" }} />
 			<div
 				className="absolute bottom-0 right-[164px]"
-				style={{
-					filter:
-						"drop-shadow(2px 0 0 var(--color-ink)) drop-shadow(-2px 0 0 var(--color-ink)) drop-shadow(0 2px 0 var(--color-ink)) drop-shadow(0 -2px 0 var(--color-ink)) drop-shadow(5px 5px 0 var(--color-ink))",
-				}}
 			>
 				<div className="me-hop">
 					<div className="me-breathe">
-						<img src={avatarCut} alt="" width={96} height={111} className="block" style={{ imageRendering: "pixelated", transform: "scaleX(-1)" }} />
+						<MeSprite width={96} face={-1} />
 					</div>
 				</div>
 			</div>
@@ -130,6 +126,7 @@ export function Ending() {
 	const footerRef = useRef<HTMLElement>(null);
 	const meRef = useRef<HTMLDivElement>(null);
 	const meInner = useRef<HTMLDivElement>(null);
+	const meImg = useRef<HTMLImageElement>(null);
 	const bugRef = useRef<HTMLDivElement>(null);
 	const bugInner = useRef<HTMLDivElement>(null);
 	const flagRef = useRef<HTMLDivElement>(null);
@@ -225,7 +222,8 @@ export function Ending() {
 				}
 			}
 			if (meRef.current) meRef.current.style.transform = `translate(${snap(x)}px, ${snap(ground - ME_H + y)}px)`;
-			if (meInner.current) meInner.current.style.transform = `rotate(${rot}deg) scale(${face * sx}, ${sy})`;
+			if (meInner.current) meInner.current.style.transform = `rotate(${rot}deg) scale(${sx}, ${sy})`;
+			faceMe(meImg.current, face);
 
 			/* ---- dizzy stars orbit the head while I lie there */
 			starRefs.current.forEach((el, i) => {
@@ -402,7 +400,8 @@ export function Ending() {
 				meRef.current.style.transform = `translate(${snap(g.x)}px, ${snap(ground - ME_H + g.y + bob)}px)`;
 				meRef.current.style.opacity = now < g.inv && Math.floor(now / 90) % 2 ? "0.25" : "1";
 			}
-			if (meInner.current) meInner.current.style.transform = `rotate(${rot}deg) scale(${g.face * sx}, ${sy})`;
+			if (meInner.current) meInner.current.style.transform = `rotate(${rot}deg) scale(${sx}, ${sy})`;
+				faceMe(meImg.current, g.face);
 			if (bugRef.current) {
 				bugRef.current.style.transform = `translate(${snap(g.bx)}px, ${snap(ground - BUG_H + by)}px)`;
 				bugRef.current.style.opacity = String(bop);
@@ -581,24 +580,9 @@ export function Ending() {
 						</div>
 					</div>
 
-					<div
-						ref={meRef}
-						className="absolute left-0 top-0"
-						style={{
-							width: ME_W,
-							filter:
-								"drop-shadow(3px 0 0 var(--color-ink)) drop-shadow(-3px 0 0 var(--color-ink)) drop-shadow(0 3px 0 var(--color-ink)) drop-shadow(0 -3px 0 var(--color-ink)) drop-shadow(7px 7px 0 var(--color-ink))",
-						}}
-					>
-						<div ref={meInner} style={{ transformOrigin: "50% 50%" }}>
-							<img
-								src={avatarCut}
-								alt={t("bent2685 的像素形象", "bent2685 pixel avatar")}
-								width={ME_W}
-								height={ME_H}
-								className="block"
-								style={{ width: ME_W, height: ME_H, imageRendering: "pixelated" }}
-							/>
+					<div ref={meRef} className="absolute left-0 top-0" style={{ width: ME_W, willChange: "transform" }}>
+						<div ref={meInner} style={{ transformOrigin: "50% 50%", willChange: "transform" }}>
+							<MeSprite width={ME_W} imgRef={meImg} alt={t("bent2685 的像素形象", "bent2685 pixel avatar")} />
 						</div>
 					</div>
 

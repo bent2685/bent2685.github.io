@@ -1,7 +1,7 @@
 /* First screen: the brick stage on the left, the reading side on the right. */
 import type React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import avatarCut from "../assets/avatar-cut.png";
+import { MeSprite, faceMe } from "./MeSprite";
 import { BlobSprite } from "./BlobSprite";
 import { Creature } from "./Creature";
 import { TransokSprite } from "./TransokSprite";
@@ -286,6 +286,7 @@ function Cast() {
 	const rootRef = useRef<HTMLDivElement>(null);
 	const meRef = useRef<HTMLDivElement>(null);
 	const meInner = useRef<HTMLDivElement>(null);
+	const meImg = useRef<HTMLImageElement>(null);
 	const dogRef = useRef<HTMLDivElement>(null);
 	const dogInner = useRef<HTMLDivElement>(null);
 	const blobRef = useRef<HTMLDivElement>(null);
@@ -591,7 +592,8 @@ function Cast() {
 			const dog = dogAt(t, me);
 			const blob = blobAt(t);
 			if (DIVE.at) diveBlob(t0 + t - DIVE.at, blob);
-			pose(meRef.current, meInner.current, me);
+			pose(meRef.current, meInner.current, { ...me, face: 1 });
+			faceMe(meImg.current, me.face);
 			pose(dogRef.current, dogInner.current, dog);
 			pose(blobRef.current, blobInner.current, blob);
 			leash(me, dog);
@@ -684,18 +686,9 @@ function Cast() {
 				</div>
 			</div>
 
-			<div ref={meRef} className="absolute left-0 top-0" style={{ width: ME_W }}>
-				<div style={spriteInk}>
-					<div ref={meInner} style={{ transformOrigin: "50% 100%" }}>
-						<img
-							src={avatarCut}
-							alt={t("bent2685 的头像", "bent2685 avatar")}
-							width={ME_W}
-							height={ME_H}
-							className="block"
-							style={{ width: ME_W, height: ME_H, imageRendering: "pixelated" }}
-						/>
-					</div>
+			<div ref={meRef} className="absolute left-0 top-0" style={{ width: ME_W, willChange: "transform" }}>
+				<div ref={meInner} style={{ transformOrigin: "50% 100%", willChange: "transform" }}>
+					<MeSprite width={ME_W} imgRef={meImg} alt={t("bent2685 的头像", "bent2685 avatar")} />
 				</div>
 			</div>
 
