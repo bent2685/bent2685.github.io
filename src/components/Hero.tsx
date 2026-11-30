@@ -1005,26 +1005,37 @@ function SwimDown({ entry, onDone }: { entry: { x: number; y: number; w: number 
 			return;
 		}
 		const y0 = window.scrollY;
-		const goal = section.getBoundingClientRect().top + y0;
+		const vh = window.innerHeight;
 		const tr = target.getBoundingClientRect();
-		const end = { x: tr.left, y: tr.top + y0, w: tr.width };
+		/* the camera stops where the whole diver (and the MODEL plate under it)
+		   is on screen; on tall windows that is simply the section's top */
+		const sectionTop = section.getBoundingClientRect().top + y0;
+		const maxScroll = document.documentElement.scrollHeight - vh;
+		const goal = Math.min(maxScroll, Math.max(sectionTop, tr.bottom + y0 + 130 - vh));
+		/* positions are the diver's centre, in page coordinates */
+		const endW = tr.width;
+		const end = { x: tr.left + tr.width / 2, y: tr.top + tr.height / 2 + y0 };
 		const startW = entry.w;
-		const start = { x: entry.x - startW / 2, y: entry.y + y0 - (startW * 27) / 32 / 2 };
+		const half = (startW * 27) / 32 / 2;
+		const start = { x: entry.x, y: entry.y + y0 };
+		/* how far it may sink under the surface before the camera follows,
+		   without its bottom leaving the window (a short pool on wide screens) */
+		const sinkMax = Math.max(0, Math.min(90, vh - 12 - entry.y - half));
 		const t0 = performance.now();
 		let frame = 0;
 		const tick = (now: number) => {
 			const t = now - t0;
 			const p = Math.min(1, t / SWIM);
-			const cam = easeInOut(Math.min(1, Math.max(0, (t - 250) / (SWIM - 250))));
+			const cam = easeInOut(Math.min(1, Math.max(0, (t - 120) / (SWIM - 120))));
 			window.scrollTo(0, y0 + (goal - y0) * cam);
 			const e = easeInOut(p);
-			const sink = 90 * easeOut(Math.min(1, t / 500)) * (1 - e);
-			const w = startW + (end.w - startW) * e;
+			const sink = sinkMax * easeOut(Math.min(1, t / 500)) * (1 - e);
+			const w = startW + (endW - startW) * e;
 			const x = start.x + (end.x - start.x) * e + Math.sin(t / 240) * 22 * (1 - e);
 			const y = start.y + (end.y - start.y) * e + sink - window.scrollY;
 			const rot = 180 * (1 - easeOut(Math.min(1, t / 1100)));
 			if (ref.current) ref.current.style.transform = `translate(${snap(x)}px, ${snap(y)}px)`;
-			if (innerRef.current) innerRef.current.style.transform = `scale(${w / 240}) rotate(${rot}deg)`;
+			if (innerRef.current) innerRef.current.style.transform = `translate(-120px, -101.25px) scale(${w / 240}) rotate(${rot}deg)`;
 			if (p < 1) frame = requestAnimationFrame(tick);
 			else onDone();
 		};
@@ -1033,7 +1044,7 @@ function SwimDown({ entry, onDone }: { entry: { x: number; y: number; w: number 
 	}, []);
 	return (
 		<div ref={ref} className="pointer-events-none fixed left-0 top-0 z-50" aria-hidden="true">
-			<div ref={innerRef} style={{ transformOrigin: "0 0" }}>
+			<div ref={innerRef} style={{ transformOrigin: "50% 50%", width: 240 }}>
 				<DiverBlob width={240} />
 			</div>
 		</div>
