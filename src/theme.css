@@ -1,0 +1,81 @@
+@import "@fontsource/press-start-2p";
+@import "@fontsource/fusion-pixel-12px-proportional-sc";
+
+/* Brick Stage — a side-scroller paused on its title card. Left half: a blue
+   pixel brick wall, one hero object on a gold floor, coins over its head.
+   Right half: the night sky the visitor reads. Hard pixels, opaque colour,
+   zero radius. System by Vetta. */
+@theme {
+	--color-primary: #f3f1ea;
+	--color-primary-foreground: #07080a;
+	--color-surface: #0b1030;
+	--color-surface-foreground: #f3f1ea;
+	--color-surface-raised: #141c52;
+	--color-muted: #9aa5d4;
+	--color-accent: #2f45f0;
+	--color-accent-foreground: #f3f1ea;
+	--color-danger: #e2343f;
+	--color-border: #f3f1ea;
+
+	/* Sprite blues: light, body, deep */
+	--color-blue-light: #7d8eff;
+	--color-blue-deep: #141e86;
+
+	/* Coin, floor and score */
+	--color-gold: #f5c531;
+	--color-gold-deep: #b07d12;
+	--color-ink: #07080a;
+
+	/* The brick wall: face, lit top edge, shaded bottom edge, mortar */
+	--color-wall: #1a2a80;
+	--color-wall-hi: #23379c;
+	--color-wall-lo: #15226c;
+	--color-mortar: #0f1747;
+	--color-star: #5a6fe0;
+
+	/* Water: the pool under the first floor, deepening into the Vetta level */
+	--color-sea-top: #2338c4;
+	--color-sea: #1a2ba6;
+	--color-sea-deep: #132084;
+	--color-sea-abyss: #0d1660;
+	--color-foam: #b6c2ff;
+
+	/* Cloud sea under the transok level: soft, cool, never pure white */
+	--color-cloud: #e3e7f6;
+	--color-cloud-hi: #f1f3fb;
+	--color-cloud-lo: #ced5ef;
+
+	--radius-sm: 0px;
+	--radius-md: 0px;
+	--radius-lg: 0px;
+	--radius-xl: 0px;
+	--radius-2xl: 0px;
+	--radius-full: 0px;
+
+	/* Hard offset steps in ink. Used under type that sits on the wall. */
+	--shadow-sm: 3px 3px 0 #07080a;
+	--shadow-md: 4px 4px 0 #07080a;
+	--shadow-lg: 8px 8px 0 #07080a;
+	--shadow-focus: 0 0 0 3px #0b1030, 0 0 0 6px #f5c531;
+
+	--pixel: 4px;
+	--cell-dither: 12px;
+	--brick-w: 64px;
+	--brick-h: 32px;
+
+	--font-game: "Press Start 2P", ui-monospace, "Cascadia Mono", Menlo, monospace;
+	--font-pixel: "Fusion Pixel 12px Proportional SC", "Press Start 2P", "PingFang SC", "Microsoft YaHei", monospace;
+	--font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+	--duration-step: 80ms;
+	--ease-step: steps(2, end);
+}
+
+@layer base {
+	body {
+		background-color: var(--color-surface);
+		color: var(--color-surface-foreground);
+		font-family: var(--font-body);
+		-webkit-font-smoothing: antialiased;
+	}
+}

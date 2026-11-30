@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "@iconify/tailwind4";
+@import "./theme.css";
+
+html,
+body {
+	margin: 0;
+	background: var(--color-surface);
+}
